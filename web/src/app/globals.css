@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #09090a;
+  --color-bg-2: #111113;
+  --color-bg-3: #1a1a1d;
+  --color-fg: #f3f0ea;
+  --color-fg-2: #b9b5ad;
+  --color-fg-3: #7c7972;
+  --color-edge: rgba(243, 240, 234, 0.1);
+  --color-edge-2: rgba(243, 240, 234, 0.2);
+  --color-red: #ff3d2e;
+
+  /* Admin (private) palette. */
+  --color-ink: #070708;
+  --color-ink-2: #0d0d10;
+  --color-ink-3: #15151a;
+  --color-line: rgba(232, 214, 170, 0.14);
+  --color-gold: #d8bb7f;
+  --color-gold-2: #f2dfae;
+  --color-gold-3: #8f7442;
+  --color-ivory: #f1ebdf;
+  --color-mute: #8d877b;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-red);
+  color: #fff;
+}
+
+/* Expanded heavy display type. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Rubber stamp. */
+.stamp {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  color: var(--color-red);
+  border: 3px solid var(--color-red);
+  border-radius: 6px;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+
+/* Infinite rows of cards. */
+.scroller {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--dur, 70s) linear infinite;
+}
+.scroller[data-reverse] {
+  animation-direction: reverse;
+}
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller {
+    animation: none;
+  }
+}
+
+/* ---- Admin only ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.text-gold-gradient {
+  color: var(--color-gold-2);
+}
+.gold-border {
+  border: 1px solid rgba(216, 187, 127, 0.35);
+}
